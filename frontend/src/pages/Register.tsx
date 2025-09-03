@@ -108,7 +108,7 @@ const Register: React.FC = () => {
             </div>
           </div>
 
-          <div>
+          {/* <div>
             <label htmlFor="user_type" className="block text-sm font-medium text-gray-700 mb-2">
               Account Type
             </label>
@@ -122,7 +122,7 @@ const Register: React.FC = () => {
               <option value="customer">Customer</option>
               <option value="admin">Admin</option>
             </select>
-          </div>
+          </div> */}
 
           <div>
             <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">

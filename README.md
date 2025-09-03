@@ -29,6 +29,7 @@ A full-stack e-commerce application built with Django REST Framework and React.
 1. Clone the repository
 2. Copy environment file:
    ```bash
+   # setup env variables within dockerfile and docker-compose.yml file before running 
    cp backend/.env.example backend/.env
    ```
 3. Start all services:
@@ -58,6 +59,7 @@ The application will be available at:
 
 3. Setup environment:
    ```bash
+   # make sure right data was added within the .env file
    cd backend
    cp .env.example .env
    ```
@@ -72,9 +74,9 @@ The application will be available at:
 
 5. Create sample data:
    ```bash
-   python manage.py shell
+   chmod +x dataIngestion.sh
+   bash dataIngestion.sh
    ```
-   Then run the sample data script (see below).
 
 6. Start development server:
    ```bash
@@ -102,91 +104,6 @@ The application will be available at:
    ```bash
    npm run dev
    ```
-
-## Sample Data
-
-To create sample data, run this in Django shell (`python manage.py shell`):
-
-```python
-from accounts.models import User
-from products.models import Category, Product
-
-# Create admin user
-admin = User.objects.create_user(
-    email='admin@example.com',
-    username='admin',
-    password='admin123',
-    user_type='admin'
-)
-
-# Create customer user
-customer = User.objects.create_user(
-    email='customer@example.com',
-    username='customer',
-    password='customer123',
-    user_type='customer'
-)
-
-# Create categories
-electronics = Category.objects.create(
-    name='Electronics',
-    description='Electronic devices and gadgets'
-)
-
-clothing = Category.objects.create(
-    name='Clothing',
-    description='Fashion and apparel'
-)
-
-books = Category.objects.create(
-    name='Books',
-    description='Books and literature'
-)
-
-# Create sample products
-products_data = [
-    {
-        'name': 'Wireless Headphones',
-        'description': 'High-quality wireless headphones with noise cancellation',
-        'price': 199.99,
-        'category': electronics,
-        'image': 'https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg',
-        'stock_quantity': 50
-    },
-    {
-        'name': 'Smartphone',
-        'description': 'Latest smartphone with advanced features',
-        'price': 699.99,
-        'category': electronics,
-        'image': 'https://images.pexels.com/photos/699122/pexels-photo-699122.jpeg',
-        'stock_quantity': 30
-    },
-    {
-        'name': 'Cotton T-Shirt',
-        'description': 'Comfortable cotton t-shirt in various colors',
-        'price': 29.99,
-        'category': clothing,
-        'image': 'https://images.pexels.com/photos/1656684/pexels-photo-1656684.jpeg',
-        'stock_quantity': 100
-    },
-    {
-        'name': 'Programming Book',
-        'description': 'Learn programming with this comprehensive guide',
-        'price': 49.99,
-        'category': books,
-        'image': 'https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg',
-        'stock_quantity': 25
-    }
-]
-
-for product_data in products_data:
-    Product.objects.create(
-        created_by=admin,
-        **product_data
-    )
-
-print("Sample data created successfully!")
-```
 
 ## API Endpoints
 
@@ -258,8 +175,3 @@ npm run test
 3. Configure proper database (PostgreSQL recommended)
 4. Set up Redis for Celery
 5. Configure email settings for order confirmations
-6. Set up Stripe keys for payment processing
-
-## License
-
-This project is for educational purposes.
